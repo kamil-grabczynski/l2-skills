@@ -496,5 +496,29 @@
     "etc": "other",
     "fist": "bare hands",
     "dualblunt": "dual blunts"
+  },
+  "cast": {
+    "title": "Cast time and reuse with buffs",
+    "baseAtk": "Your Atk. Spd. without these buffs",
+    "baseCast": "Your Casting Spd. without these buffs",
+    "weapon": "Weapon",
+    "anyWeapon": "any",
+    "shot": "Spiritshot / Blessed Spiritshot",
+    "clear": "Clear buffs",
+    "base": "Base",
+    "now": "With buffs",
+    "total": "Cast + recovery",
+    "buffs": "Buffs",
+    "debuffs": "Debuffs on you",
+    "none": "No buff or debuff of this chronicle changes this skill's speed or reuse.",
+    "otherWeapon": "Works only with another weapon",
+    "reuseOf": "reuse of {{kind}}",
+    "kind_p": "physical skills",
+    "kind_m": "magic skills",
+    "kind_d": "songs and dances",
+    "noteMagic": "Magic skill: cast time, recovery and reuse are multiplied by 333 ÷ Casting Spd.; a spiritshot shortens the cast and recovery by 30%.",
+    "notePhysical": "Physical skill: cast time, recovery and reuse are multiplied by 333 ÷ Atk. Spd.",
+    "noteStack": "Buffs of one group (e.g. Haste and Chant of Fury) do not stack: picking one turns the other off. Percentages multiply each other; each buff counts at its highest level.",
+    "noteSource": "Formulas of the L2J server emulator: Atk. Spd. is capped at {{atk}}, Casting Spd. at {{cast}}, and a cast of 0.5 s or more never gets shorter than 0.5 s. A server may use other values."
   }
 }

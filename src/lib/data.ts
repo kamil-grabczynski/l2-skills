@@ -1,4 +1,4 @@
-import type { BookInfo, ChronicleData, ChronicleRef, Evolution, Preset, Row, SkillLevel, Spawns } from "../types";
+import type { BookInfo, Buff, ChronicleData, ChronicleRef, Evolution, Preset, Row, SkillLevel, Spawns } from "../types";
 import i18n from "../i18n";
 
 const BASE = import.meta.env.BASE_URL;
@@ -90,6 +90,18 @@ export async function loadSkillLevels(slug: string, id: number | string): Promis
     levelCache.set(key, p);
   }
   return (await p)[id] ?? {};
+}
+
+const buffCache = new Map<string, Promise<Buff[]>>();
+/** Buffs and debuffs that change attack or casting speed or skill reuse in the chronicle. */
+export function loadBuffs(slug: string): Promise<Buff[]> {
+  let p = buffCache.get(slug);
+  if (!p) {
+    p = getJson<Buff[]>(`data/buffs/${slug}.json`);
+    p.catch(() => buffCache.delete(slug));
+    buffCache.set(slug, p);
+  }
+  return p;
 }
 
 export const mapUrl = (file: string) => `${BASE}maps/${file}`;

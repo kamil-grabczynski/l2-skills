@@ -7,6 +7,7 @@ import { duration, fmt } from "../lib/format";
 import { skillHref } from "../lib/route";
 import { skillDescription, skillEffect } from "../lib/skillText";
 import { BookLink, SkillIcon } from "./ClassIcon";
+import { CastTimer } from "./CastTimer";
 
 /** Character level, SP and spellbook of one skill level, with every class that learns it on those terms. */
 export interface Learn {
@@ -221,6 +222,8 @@ export function SkillLevelPage({ data, id, sk, lv, levels, learn }: Props) {
               {(d.ht || d.ct) && <p className="hint">{d.g ? t("lvl.speedMagic") : t("lvl.speedPhysical")}</p>}
             </section>
           )}
+
+          {!sk.p && (d.ht || d.rd) ? <CastTimer slug={data.slug} d={d} /> : null}
 
           {(d.at || d.ab || d.rt || d.bp || d.tr || d.db) && (
             <section className="panel sk-block">

@@ -510,5 +510,29 @@
     "etc": "inna",
     "fist": "gołe ręce",
     "dualblunt": "dwie obuchowe"
+  },
+  "cast": {
+    "title": "Czas rzucania i odnowienie z buffami",
+    "baseAtk": "Twoja Atk. Spd. bez tych buffów",
+    "baseCast": "Twoja Casting Spd. bez tych buffów",
+    "weapon": "Broń",
+    "anyWeapon": "dowolna",
+    "shot": "Spiritshot / Blessed Spiritshot",
+    "clear": "Wyczyść buffy",
+    "base": "Bazowo",
+    "now": "Z buffami",
+    "total": "Rzucanie + odpoczynek",
+    "buffs": "Buffy",
+    "debuffs": "Debuffy na tobie",
+    "none": "Żaden buff ani debuff tej kroniki nie zmienia szybkości ani odnowienia tego skila.",
+    "otherWeapon": "Działa tylko z inną bronią",
+    "reuseOf": "odnowienie {{kind}}",
+    "kind_p": "skili fizycznych",
+    "kind_m": "skili magicznych",
+    "kind_d": "pieśni i tańców",
+    "noteMagic": "Skil magiczny: czas rzucania, odpoczynek i odnowienie mnoży się przez 333 ÷ Casting Spd.; spiritshot skraca rzucanie i odpoczynek o 30%.",
+    "notePhysical": "Skil fizyczny: czas rzucania, odpoczynek i odnowienie mnoży się przez 333 ÷ Atk. Spd.",
+    "noteStack": "Buffy z jednej grupy (np. Haste i Chant of Fury) się nie sumują: wybranie jednego wyłącza drugi. Procenty mnożą się przez siebie; każdy buff liczy się na najwyższym poziomie.",
+    "noteSource": "Wzory emulatora serwera L2J: Atk. Spd. ma limit {{atk}}, Casting Spd. {{cast}}, a rzucanie trwające bazowo 0,5 s lub dłużej nie spada poniżej 0,5 s. Serwer może mieć inne wartości."
   }
 }

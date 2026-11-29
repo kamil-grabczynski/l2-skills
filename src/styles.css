@@ -780,6 +780,34 @@ input[type=checkbox]:indeterminate::after { content: ""; position: absolute; lef
 .sk-facts td { color: var(--text); font-variant-numeric: tabular-nums; }
 .skill-page code { font: 12px/1.4 ui-monospace, Consolas, monospace; color: var(--gold-100); }
 .lvl-fx td.n { white-space: normal; }
+.cast-inputs { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 14px; }
+.cast-inputs .num-field { width: 220px; }
+.cast-check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); padding-bottom: 8px; cursor: pointer; }
+.cast-inputs .sk-reset { padding: 6px 10px; font-size: 12px; margin-bottom: 2px; }
+.cast-result { max-width: 560px; }
+.cast-result thead th { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); border-bottom-color: var(--bronze-700); }
+.cast-result td.n, .cast-result th.n { text-align: right; width: 25%; }
+.cast-result td.faster b { color: var(--good); }
+.cast-result td.slower b { color: var(--bad); }
+.cast-timer h4 { margin: 16px 0 8px; font: 700 11.5px/1.3 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-300); }
+.buffs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.buff {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; text-align: left; border-radius: 4px;
+  border: 1px solid #2a3344; background: rgba(0, 0, 0, .3); color: var(--text-2); cursor: pointer;
+  transition: background-color .12s, border-color .12s;
+}
+.buff .icon { width: 28px; height: 28px; flex: none; border-radius: 3px; filter: grayscale(.7) brightness(.75); }
+.buff b { display: block; font-size: 12.5px; color: var(--text); font-weight: 600; }
+.buff b small { color: var(--muted); font-weight: 500; }
+.buff > span > small { display: block; font-size: 11px; color: var(--muted); }
+.buff:hover { border-color: var(--bronze-500); }
+.buff.on { border-color: var(--gold-500); background: rgba(240, 213, 142, .1); }
+.buff.on .icon { filter: none; }
+.buff.on b { color: var(--gold-100); }
+.buff.on > span > small { color: var(--good); }
+.buff.debuff.on { border-color: var(--bad); background: rgba(220, 80, 70, .1); }
+.buff.debuff.on > span > small { color: var(--bad); }
+.buff.dead { opacity: .5; }
 .sk-notes { margin: 12px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
 .sk-notes li::marker { color: var(--gold-500); }
 @media (max-width: 600px) {
