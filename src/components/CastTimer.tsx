@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { Buff, SkillLevel } from "../types";
-import { loadBuffs } from "../lib/data";
+import type { Buff, ChronicleData, SkillLevel } from "../types";
+import { chainOf, loadBuffs } from "../lib/data";
 import { duration, fmt } from "../lib/format";
 import { usePersistentState } from "../lib/storage";
 import { NumberField } from "./NumberField";
@@ -35,11 +35,23 @@ const requiredWeapons = (d: SkillLevel): string[] => {
   return Array.isArray(c?.[1]) ? (c[1] as string[]) : [];
 };
 
+/** Skills the classes that learn this skill have along their class path: the self buffs they can use. */
+function ownSkills(data: ChronicleData, id: number): Set<number> {
+  const out = new Set<number>();
+  for (const [c, info] of Object.entries(data.classes)) {
+    if (!info.rows.some((r) => r[1] === id)) continue;
+    for (const x of chainOf(data, c)) for (const r of data.classes[x]?.rows ?? []) out.add(r[1]);
+  }
+  return out;
+}
+
 const weaponsOf = (b: Buff) => b.fx.flatMap((f) => (f[2] ? f[2].split(", ") : []));
 
 /** Cast time, recovery and reuse of one skill level with the buffs the player picks. */
-export function CastTimer({ slug, d }: { slug: string; d: SkillLevel }) {
+export function CastTimer({ data, id, d }: { data: ChronicleData; id: number; d: SkillLevel }) {
   const { t } = useTranslation();
+  const slug = data.slug;
+  const own = useMemo(() => ownSkills(data, id), [data, id]);
   const [buffs, setBuffs] = useState<{ slug: string; list: Buff[] } | null>(null);
   const [saved, setSaved] = usePersistentState<Saved>("spcalc:speed", SAVED);
   useEffect(() => {
@@ -62,10 +74,13 @@ export function CastTimer({ slug, d }: { slug: string; d: SkillLevel }) {
   // only buffs that change this skill: its speed stat or the reuse of its kind, with a weapon the skill can use
   const relevant = useMemo(
     () =>
-      (list ?? []).filter((b) =>
-        b.fx.some(([s, , w]) => (s === stat || s === `r${kind}`) && (!w || !required.length || w.split(", ").some((x) => required.includes(x)))),
+      (list ?? []).filter(
+        (b) =>
+          // a toggle or a buff only on oneself counts only for a class that learns it
+          (!b.s || own.has(b.id)) &&
+          b.fx.some(([s, , w]) => (s === stat || s === `r${kind}`) && (!w || !required.length || w.split(", ").some((x) => required.includes(x)))),
       ),
-    [list, stat, kind, required],
+    [list, stat, kind, required, own],
   );
   const weapons = useMemo(() => {
     const all = new Set(relevant.flatMap(weaponsOf));
@@ -143,7 +158,7 @@ export function CastTimer({ slug, d }: { slug: string; d: SkillLevel }) {
       </tr>
     );
 
-  const own = relevant.filter((b) => !b.d);
+  const good = relevant.filter((b) => !b.d);
   const bad = relevant.filter((b) => b.d);
 
   return (
@@ -212,10 +227,10 @@ export function CastTimer({ slug, d }: { slug: string; d: SkillLevel }) {
         <p className="hint">{t("cast.none")}</p>
       ) : (
         <>
-          {own.length > 0 && (
+          {good.length > 0 && (
             <>
               <h4>{t("cast.buffs")}</h4>
-              <div className="buffs">{own.map(chip)}</div>
+              <div className="buffs">{good.map(chip)}</div>
             </>
           )}
           {bad.length > 0 && (
@@ -228,6 +243,7 @@ export function CastTimer({ slug, d }: { slug: string; d: SkillLevel }) {
       )}
       <ul className="sk-notes">
         <li>{magic ? t("cast.noteMagic") : t("cast.notePhysical")}</li>
+        <li>{t("cast.noteOwn")}</li>
         <li>{t("cast.noteStack")}</li>
         <li>{t("cast.noteSource", { atk: MAX_ATK_SPD, cast: MAX_CAST_SPD })}</li>
       </ul>

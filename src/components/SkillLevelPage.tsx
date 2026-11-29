@@ -223,7 +223,7 @@ export function SkillLevelPage({ data, id, sk, lv, levels, learn }: Props) {
             </section>
           )}
 
-          {!sk.p && (d.ht || d.rd) ? <CastTimer slug={data.slug} d={d} /> : null}
+          {!sk.p && (d.ht || d.rd) ? <CastTimer data={data} id={Number(id)} d={d} /> : null}
 
           {(d.at || d.ab || d.rt || d.bp || d.tr || d.db) && (
             <section className="panel sk-block">

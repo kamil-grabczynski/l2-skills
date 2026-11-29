@@ -532,6 +532,7 @@
     "kind_d": "pieśni i tańców",
     "noteMagic": "Skil magiczny: czas rzucania, odpoczynek i odnowienie mnoży się przez 333 ÷ Casting Spd.; spiritshot skraca rzucanie i odpoczynek o 30%.",
     "notePhysical": "Skil fizyczny: czas rzucania, odpoczynek i odnowienie mnoży się przez 333 ÷ Atk. Spd.",
+    "noteOwn": "Buffy, które mogą rzucić na ciebie inni, oraz przełączane i własne buffy klas, które uczą się tego skila (wraz z ich poprzednimi klasami). Debuffy to to, co mogą rzucić na ciebie wrogowie.",
     "noteStack": "Buffy z jednej grupy (np. Haste i Chant of Fury) się nie sumują: wybranie jednego wyłącza drugi. Procenty mnożą się przez siebie; każdy buff liczy się na najwyższym poziomie.",
     "noteSource": "Wzory emulatora serwera L2J: Atk. Spd. ma limit {{atk}}, Casting Spd. {{cast}}, a rzucanie trwające bazowo 0,5 s lub dłużej nie spada poniżej 0,5 s. Serwer może mieć inne wartości."
   }

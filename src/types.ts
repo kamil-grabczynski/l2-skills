@@ -193,6 +193,8 @@ export interface Buff {
   g: string;
   /** 1 = debuff */
   d: 0 | 1;
+  /** 1 = toggle or buff only on oneself: only a class that learns it has it */
+  s?: 1;
   /** [a = Atk. Spd., c = Casting Spd., rp / rm / rd = reuse of physical / magic / song and dance skills, percent, weapons ("" = any)] */
   fx: [string, number, string][];
 }
