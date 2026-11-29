@@ -2,7 +2,7 @@ import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, use
 import { useTranslation } from "react-i18next";
 import type { ChronicleData, ChronicleRef, LevelRange, Row, SkillType } from "./types";
 import {
-  buildRows, chainOf, defaultClass, errorText, loadChronicle, loadIndex, maxLevelOf, presetsFor,
+  bookName, buildRows, chainOf, defaultClass, errorText, loadChronicle, loadIndex, maxLevelOf, presetsFor,
 } from "./lib/data";
 import { usePersistentState, useSelection } from "./lib/storage";
 import { hrefFor, navigate, useHashRoute } from "./lib/route";
@@ -50,6 +50,9 @@ const withoutRange = (p: Prefs, key: string): Prefs => {
   delete ranges[key];
   return { ...p, ranges };
 };
+
+/** Site name, the last part of the browser tab title. */
+const SITE_NAME = "Lineage 2 skills SP";
 
 export default function App() {
   const { t } = useTranslation();
@@ -351,6 +354,19 @@ export default function App() {
     : view === "book" ? "/[chronicle]/book/[id]"
     : view === "calc" ? "/[chronicle]/[class]"
     : "/[chronicle]";
+  // browser tab title: the page, then the chronicle and the site name
+  const skillName = view === "skill" && route.skill ? data?.skills[route.skill]?.n : undefined;
+  const pageTitle =
+    view === "loading" ? ""
+    : view === "skill" ? (skillName ? `${skillName}${route.level ? ` Lv ${route.level}` : ""}` : t("title.skill"))
+    : view === "book" && route.book ? bookName(data!, route.book)
+    : view === "calc" && cls ? t("title.calc", { cls: data!.classes[cls].name })
+    : t("picker.title");
+  const chronicleName = ready ? data.name : "";
+  useEffect(() => {
+    document.title = [pageTitle, chronicleName, SITE_NAME].filter(Boolean).join(" · ");
+  }, [pageTitle, chronicleName]);
+
   const nSkills = useMemo(() => new Set(inRange.map((r) => r.id)).size, [inRange]);
   const hidden = listInRange.length - visible.length;
 

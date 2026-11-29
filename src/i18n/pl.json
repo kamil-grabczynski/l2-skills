@@ -571,5 +571,9 @@
     "noteBase": "Bazowy WIT pochodzi z szablonu klasy (L2J); klasa ma bazowe statystyki swojej rasy i typu przez całą ścieżkę.",
     "noDyeForClass": "Ta klasa nie może założyć dye zmieniających WIT.",
     "noteDyes": "Dye dodają do statystyki najwyżej +{{cap}}. Na liście są tylko dye tej kroniki, które może założyć wybrana klasa (listy henna z L2J)."
+  },
+  "title": {
+    "skill": "Skill",
+    "calc": "{{cls}} – kalkulator SP"
   }
 }

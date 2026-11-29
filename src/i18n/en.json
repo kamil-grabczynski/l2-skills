@@ -557,5 +557,9 @@
     "noteBase": "The base WIT comes from the class template (L2J); a class keeps the base stats of its race and type for its whole path.",
     "noDyeForClass": "This class cannot draw dyes that change WIT.",
     "noteDyes": "Dyes add at most +{{cap}} to a stat. Only the dyes of this chronicle that the picked class may draw are listed (L2J henna lists)."
+  },
+  "title": {
+    "skill": "Skill",
+    "calc": "{{cls}} – SP calculator"
   }
 }
