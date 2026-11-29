@@ -519,7 +519,8 @@
     "noteMagic": "Magic skill: cast time, recovery and reuse are multiplied by 333 ÷ Casting Spd.; a spiritshot shortens the cast and recovery by 30%.",
     "notePhysical": "Physical skill: cast time, recovery and reuse are multiplied by 333 ÷ Atk. Spd.",
     "noteOwn": "Buffs that others cast on you, plus toggles and self buffs of the classes that learn this skill (along their class path). Debuffs are what enemies can cast on you.",
-    "noteStack": "Buffs of one group (e.g. Haste and Chant of Fury) do not stack: picking one turns the other off. Percentages multiply each other; each buff counts at its highest level.",
-    "noteSource": "Formulas of the L2J server emulator: Atk. Spd. is capped at {{atk}}, Casting Spd. at {{cast}}, and a cast of 0.5 s or more never gets shorter than 0.5 s. A server may use other values."
+    "noteStack": "Buffs of one group (e.g. Haste and Chant of Fury) do not stack: picking one turns the other off. Percentages multiply each other; each buff starts at its highest level, the list next to it picks another.",
+    "noteSource": "Formulas of the L2J server emulator: Atk. Spd. is capped at {{atk}}, Casting Spd. at {{cast}}, and a cast of 0.5 s or more never gets shorter than 0.5 s. A server may use other values.",
+    "level": "Level of {{name}}"
   }
 }

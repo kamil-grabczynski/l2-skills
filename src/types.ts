@@ -185,7 +185,7 @@ export interface SkillLevel {
 /** public/data/buffs/<chronicle>.json: buffs and debuffs that change Atk. Spd., Casting Spd. or skill reuse. */
 export interface Buff {
   id: number;
-  /** highest level in the chronicle */
+  /** highest level in the chronicle; fx are its effects */
   lv: number;
   n: string;
   i: string;
@@ -197,4 +197,6 @@ export interface Buff {
   s?: 1;
   /** [a = Atk. Spd., c = Casting Spd., rp / rm / rd = reuse of physical / magic / song and dance skills, percent, weapons ("" = any)] */
   fx: [string, number, string][];
+  /** effects per level when the buff has more than one level */
+  l?: Record<string, [string, number, string][]>;
 }

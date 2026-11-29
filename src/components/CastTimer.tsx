@@ -22,9 +22,11 @@ interface Saved {
   shot: boolean;
   /** picked buff ids per chronicle */
   on: Record<string, number[]>;
+  /** picked buff level per chronicle and buff id; absent = the highest level */
+  lv: Record<string, Record<string, number>>;
 }
 
-const SAVED: Saved = { atk: 333, cast: 333, weapon: "", shot: true, on: {} };
+const SAVED: Saved = { atk: 333, cast: 333, weapon: "", shot: true, on: {}, lv: {} };
 
 /** Skill kind for reuse buffs: m = magic, d = song or dance, p = physical. */
 export const reuseKind = (d: SkillLevel) => (d.g ? "m" : /^(song|dance)_/.test(d.ab ?? "") ? "d" : "p");
@@ -87,11 +89,17 @@ export function CastTimer({ data, id, d }: { data: ChronicleData; id: number; d:
     return [...(required.length ? required.filter((w) => all.has(w)) : all)].sort();
   }, [relevant, required]);
   const on = new Set(saved.on[slug] ?? []);
+  /** picked level of a buff, the highest one by default */
+  const levelOf = (b: Buff) => {
+    const v = saved.lv[slug]?.[b.id];
+    return v && b.l?.[v] ? v : b.lv;
+  };
+  const fxOf = (b: Buff) => b.l?.[levelOf(b)] ?? b.fx;
   const applies = (f: Buff["fx"][number]) => !f[2] || (!!weapon && f[2].split(", ").includes(weapon));
   const active = relevant.filter((b) => on.has(b.id));
 
   const mul = (s: string) =>
-    active.reduce((m, b) => b.fx.reduce((x, f) => (f[0] === s && applies(f) ? x * (1 + f[1] / 100) : x), m), 1);
+    active.reduce((m, b) => fxOf(b).reduce((x, f) => (f[0] === s && applies(f) ? x * (1 + f[1] / 100) : x), m), 1);
   const base = magic ? saved.cast : saved.atk;
   const speed = Math.min(Math.max(base * mul(stat), 1), magic ? MAX_CAST_SPD : MAX_ATK_SPD);
   const reuseMul = mul(`r${kind}`);
@@ -116,7 +124,7 @@ export function CastTimer({ data, id, d }: { data: ChronicleData; id: number; d:
     });
 
   const summary = (b: Buff) =>
-    b.fx
+    fxOf(b)
       .filter(([s]) => s === stat || s === `r${kind}`)
       .map(([s, v, w]) => {
         const what = s === "a" ? "Atk. Spd." : s === "c" ? "Casting Spd." : t("cast.reuseOf", { kind: t(`cast.kind_${kind}`) });
@@ -126,24 +134,53 @@ export function CastTimer({ data, id, d }: { data: ChronicleData; id: number; d:
       .join(", ");
 
   const chip = (b: Buff) => {
-    const dead = b.fx.every((f) => (f[0] === stat || f[0] === `r${kind}` ? !applies(f) : true));
+    const dead = fxOf(b).every((f) => (f[0] === stat || f[0] === `r${kind}` ? !applies(f) : true));
+    const levels = b.l ? Object.keys(b.l).map(Number).sort((x, y) => y - x) : [];
     return (
-      <button
+      <div
         key={b.id}
-        type="button"
         className={`buff${on.has(b.id) ? " on" : ""}${b.d ? " debuff" : ""}${dead ? " dead" : ""}`}
-        aria-pressed={on.has(b.id)}
         title={dead ? t("cast.otherWeapon") : undefined}
-        onClick={() => toggle(b)}
       >
-        <SkillIcon file={b.i} />
-        <span>
-          <b>
-            {b.n} <small>Lv {b.lv}</small>
-          </b>
-          <small>{summary(b)}</small>
-        </span>
-      </button>
+        <button type="button" className="buff-main" aria-pressed={on.has(b.id)} onClick={() => toggle(b)}>
+          <SkillIcon file={b.i} />
+          <span>
+            <b>
+              {b.n}
+              {levels.length === 0 && <small> Lv {b.lv}</small>}
+            </b>
+            <small>{summary(b)}</small>
+          </span>
+        </button>
+        {levels.length > 0 && (
+          <select
+            className="buff-lv"
+            aria-label={t("cast.level", { name: b.n })}
+            value={levelOf(b)}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              setSaved((st) => {
+                const cur = { ...(st.lv[slug] ?? {}) };
+                if (v === b.lv) delete cur[b.id];
+                else cur[b.id] = v;
+                // picking a level also turns the buff on
+                const ids = new Set(st.on[slug] ?? []);
+                if (!ids.has(b.id)) {
+                  if (b.g) for (const x of list ?? []) if (x.g === b.g) ids.delete(x.id);
+                  ids.add(b.id);
+                }
+                return { ...st, lv: { ...st.lv, [slug]: cur }, on: { ...st.on, [slug]: [...ids] } };
+              });
+            }}
+          >
+            {levels.map((l) => (
+              <option key={l} value={l}>
+                Lv {l}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
     );
   };
 
