@@ -537,5 +537,18 @@
     "noteWitNoDye": "Each point of WIT from the set multiplies Casting Spd. by 1.05.",
     "noDyeHere": "This chronicle has no dyes.",
     "noDyeForClass": "The classes that learn this skill may not draw dyes changing {{stat}}."
+  },
+  "res": {
+    "title": "Experience restored with WIT",
+    "wit": "Your WIT",
+    "base": "Skill restores",
+    "mul": "WIT bonus",
+    "bonus": "Added by WIT",
+    "result": "Restored experience",
+    "capped": "capped at +{{cap}}%",
+    "note": "The restored percent is multiplied by the WIT bonus (1.05 per point above 20), but WIT adds at most +{{cap}}% and a low WIT takes nothing away (L2J).",
+    "capAt": "WIT {{wit}} reaches the +{{cap}}% cap at this level.",
+    "none": "This level restores no experience, so WIT changes nothing.",
+    "full": "This level restores all lost experience; WIT changes nothing."
   }
 }

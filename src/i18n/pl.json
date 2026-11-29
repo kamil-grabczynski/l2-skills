@@ -551,5 +551,18 @@
     "noteWitNoDye": "Każdy punkt WIT z seta mnoży Casting Spd. przez 1,05.",
     "noDyeHere": "W tej kronice nie ma dye.",
     "noDyeForClass": "Klasy uczące się tego skila nie mogą założyć dye zmieniających {{stat}}."
+  },
+  "res": {
+    "title": "Odzyskany exp zależnie od WIT",
+    "wit": "Twój WIT",
+    "base": "Skill przywraca",
+    "mul": "Bonus z WIT",
+    "bonus": "Dodane przez WIT",
+    "result": "Odzyskany exp",
+    "capped": "najwyżej +{{cap}}%",
+    "note": "Procent przywracanego expa mnoży się przez bonus z WIT (1,05 za każdy punkt powyżej 20), ale WIT dodaje najwyżej +{{cap}}%, a niski WIT niczego nie odejmuje (L2J).",
+    "capAt": "Na tym poziomie WIT {{wit}} daje już maksymalne +{{cap}}%.",
+    "none": "Ten poziom nie przywraca expa, więc WIT nic nie zmienia.",
+    "full": "Ten poziom przywraca cały stracony exp; WIT nic nie zmienia."
   }
 }
