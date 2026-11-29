@@ -163,6 +163,10 @@ function Content({ data, id, sk, cls, back }: ContentProps) {
   // only skills with a target stat and a base rate follow the formula
   const rolls = !!r && !!r.s && inCalc.some((lv) => r.v[lv][2] > 0);
 
+  const aggro = sk.a ?? {};
+  const hasAggro = levels.some((lv) => aggro[lv]);
+  const friendly = hasAggro && levels.every((lv) => (aggro[lv] ?? 0) >= 0);
+
   /** chance columns: shots only matter for magic skills */
   const shots = r?.g ? SHOTS : [duel.shot];
 
@@ -260,6 +264,7 @@ function Content({ data, id, sk, cls, back }: ContentProps) {
                 <th>Lv</th>
                 <th>{t("skill.learn")}</th>
                 <th>{t("skill.gives")}</th>
+                {hasAggro && <th title={t("skill.aggroTitle")}>{t("skill.aggro")}</th>}
                 {rolls && (
                   <>
                     <th title={t("skill.baseTitle")}>{t("skill.base")}</th>
@@ -293,6 +298,7 @@ function Content({ data, id, sk, cls, back }: ContentProps) {
                     {sk.e?.[lv] && <div className="effect">{skillEffect(sk.e[lv])}</div>}
                     {sk.m?.[lv] && <div className="usage">{skillMeta(sk.m[lv])}</div>}
                   </td>
+                  {hasAggro && <td className="n">{aggro[lv] ? fmt(Math.abs(aggro[lv])) : "—"}</td>}
                   {rolls && (r.v[lv] ? (
                     <>
                       <td className="n">{r.v[lv][2] > 0 ? `${r.v[lv][2]}%` : t("skill.always")}</td>
@@ -322,6 +328,7 @@ function Content({ data, id, sk, cls, back }: ContentProps) {
             </tbody>
           </table>
         </div>
+        {hasAggro && <p className="hint">{friendly ? t("skill.aggroFriendly") : t("skill.aggroHostile")}</p>}
       </section>
     </main>
   );

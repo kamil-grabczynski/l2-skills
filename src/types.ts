@@ -24,6 +24,8 @@ export interface SkillInfo {
   x?: { k: "cancel" | "bane"; v: Record<string, [number, number]> };
   /** 1 = hostile instant effect with only a fixed chance in the server data */
   f?: 1;
+  /** aggro (effect point) per skill level: < 0 hostile skill, hate on the target; > 0 friendly skill, hate from monsters fighting the target */
+  a?: Record<string, number>;
 }
 
 export interface Resist {
