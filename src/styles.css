@@ -752,8 +752,15 @@ input[type=checkbox]:indeterminate::after { content: ""; position: absolute; lef
 .sk-factors .pp { font-weight: 700; }
 .pp.plus { color: var(--good); }
 .pp.minus { color: var(--bad); }
-.lvl-link { color: var(--gold-300); font-weight: 700; text-decoration: none; border-bottom: 1px dashed var(--bronze-500); }
-.lvl-link:hover { color: var(--gold-100); border-bottom-style: solid; }
+.lvl-link {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; padding: 6px 8px;
+  border: 1px solid var(--bronze-500); border-radius: 4px; text-decoration: none; text-align: center;
+  background: linear-gradient(180deg, rgba(240, 213, 142, .12), rgba(240, 213, 142, .04)); box-shadow: 0 1px 0 rgba(0, 0, 0, .5);
+}
+.lvl-link b { font-size: 15px; color: var(--gold-100); line-height: 1; }
+.lvl-link span { font-size: 10.5px; font-weight: 600; color: var(--gold-400); white-space: nowrap; }
+.lvl-link:hover { border-color: var(--gold-400); background: rgba(240, 213, 142, .16); }
+.lvl-link:hover span { color: var(--gold-100); }
 .sk-head .grow { flex: 1; min-width: 0; }
 .lvl-badge { font-size: .6em; letter-spacing: .08em; vertical-align: middle; }
 .lvl-navs { display: flex; gap: 8px; flex: none; }

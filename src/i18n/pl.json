@@ -363,7 +363,8 @@
   },
   "lvl": {
     "open": "Wszystkie dane tego poziomu",
-    "tableHint": "Kliknij numer poziomu, aby zobaczyć wszystko, co dane serwera mówią o tym poziomie.",
+    "details": "szczegóły →",
+    "tableHint": "Kliknij „szczegóły” przy poziomie, aby zobaczyć wszystko, co dane serwera mówią o tym poziomie.",
     "allLevels": "{{name}}: wszystkie poziomy",
     "position": "poziom {{n}} z {{of}}",
     "description": "Opis",

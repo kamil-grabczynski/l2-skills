@@ -355,7 +355,8 @@
   },
   "lvl": {
     "open": "All data of this level",
-    "tableHint": "Click a level number to see everything the server data says about that level.",
+    "details": "details →",
+    "tableHint": "Click “details” next to a level to see everything the server data says about it.",
     "allLevels": "{{name}}: all levels",
     "position": "level {{n}} of {{of}}",
     "description": "Description",

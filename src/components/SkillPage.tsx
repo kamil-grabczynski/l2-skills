@@ -285,7 +285,8 @@ function Content({ data, id, sk, cls, back }: ContentProps) {
                 <tr key={lv} className={rolls && lv === picked ? "on" : ""}>
                   <td className="n">
                     <a className="lvl-link" href={skillHref(data.slug, id, lv)} title={t("lvl.open")}>
-                      {lv}
+                      <b>{lv}</b>
+                      <span>{t("lvl.details")}</span>
                     </a>
                   </td>
                   <td className="learn">
