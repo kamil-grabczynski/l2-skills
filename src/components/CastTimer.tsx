@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ArmorSet, Buff, ChronicleData, Dye, SkillLevel } from "../types";
-import { chainOf, loadBuffs, loadDyes, loadSets } from "../lib/data";
+import { loadBuffs, loadDyes, loadSets } from "../lib/data";
 import { duration, fmt } from "../lib/format";
+import { DYE_CAP, DYE_SLOTS, dyeLabel, dyesFor, ownClasses, setKey } from "../lib/gear";
 import { usePersistentState } from "../lib/storage";
 import { NumberField } from "./NumberField";
 import { SkillIcon } from "./ClassIcon";
@@ -17,19 +18,6 @@ const MIN_HIT = 0.5;
 /** Each point of DEX multiplies Atk. Spd. by 1.009, each point of WIT Casting Spd. by 1.05 (L2J stat bonus). */
 const DEX_STEP = 1.009;
 const WIT_STEP = 1.05;
-/** Dyes add at most +5 to a stat. */
-const DYE_CAP = 5;
-const DYE_SLOTS = 3;
-const STAT_ORDER = ["str", "dex", "con", "int", "wit", "men"];
-
-/** "DEX +3 STR −3": the raised stat first */
-const dyeLabel = (d: Dye) =>
-  Object.entries(d.s)
-    .sort((x, y) => y[1] - x[1] || STAT_ORDER.indexOf(x[0]) - STAT_ORDER.indexOf(y[0]))
-    .map(([k, v]) => `${k.toUpperCase()} ${v > 0 ? "+" : "−"}${Math.abs(v)}`)
-    .join(" ");
-
-const setKey = (x: ArmorSet) => [x.n, x.a ?? 0, x.c ?? 0, x.dex ?? 0, x.wit ?? 0].join("|");
 
 interface Saved {
   atk: number;
@@ -64,14 +52,6 @@ function ownSkills(data: ChronicleData, id: number): Set<number> {
   return out;
 }
 
-/** The classes that learn this skill and the classes before them on their path. */
-function ownClasses(data: ChronicleData, id: number): Set<string> {
-  const out = new Set<string>();
-  for (const [c, info] of Object.entries(data.classes)) {
-    if (info.rows.some((r) => r[1] === id)) for (const x of chainOf(data, c)) out.add(x);
-  }
-  return out;
-}
 
 const weaponsOf = (b: Buff) => b.fx.flatMap((f) => (f[2] ? f[2].split(", ") : []));
 
@@ -159,18 +139,10 @@ export function CastTimer({ data, id, d }: { data: ChronicleData; id: number; d:
   const setSlot = `${slug}:${stat}`;
   const armor = setList.find((x) => setKey(x) === saved.set[setSlot]);
   // dyes that change DEX / WIT and that one of the classes may draw; one entry per stat change
-  const dyeOptions = useMemo(() => {
-    const seen = new Set<string>();
-    return (dyeData?.slug === slug ? dyeData.list : [])
-      .filter((x) => x.s[attr] && x.c.some((c) => classes.has(c)))
-      .filter((x) => {
-        const k = dyeLabel(x);
-        if (seen.has(k)) return false;
-        seen.add(k);
-        return true;
-      })
-      .sort((x, y) => (y.s[attr] ?? 0) - (x.s[attr] ?? 0) || dyeLabel(x).localeCompare(dyeLabel(y)));
-  }, [dyeData, slug, attr, classes]);
+  const dyeOptions = useMemo(
+    () => dyesFor(dyeData?.slug === slug ? dyeData.list : [], attr, classes),
+    [dyeData, slug, attr, classes],
+  );
   const dyeById = new Map(dyeOptions.map((x) => [String(x.id), x]));
   const dyes = Array.from({ length: DYE_SLOTS }, (_, i) => {
     const v = saved.dye[attr]?.[i] ?? "";

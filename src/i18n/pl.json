@@ -554,7 +554,7 @@
   },
   "res": {
     "title": "Odzyskany exp zależnie od WIT",
-    "wit": "Twój WIT",
+    "wit": "WIT razem",
     "base": "Skill przywraca",
     "mul": "Bonus z WIT",
     "bonus": "Dodane przez WIT",
@@ -563,6 +563,13 @@
     "note": "Procent przywracanego expa mnoży się przez bonus z WIT (1,05 za każdy punkt powyżej 20), ale WIT dodaje najwyżej +{{cap}}%, a niski WIT niczego nie odejmuje (L2J).",
     "capAt": "Na tym poziomie WIT {{wit}} daje już maksymalne +{{cap}}%.",
     "none": "Ten poziom nie przywraca expa, więc WIT nic nie zmienia.",
-    "full": "Ten poziom przywraca cały stracony exp; WIT nic nie zmienia."
+    "full": "Ten poziom przywraca cały stracony exp; WIT nic nie zmienia.",
+    "cls": "Klasa",
+    "baseWit": "Bazowy WIT klasy",
+    "setWit": "WIT z seta",
+    "dyeWit": "WIT z dye",
+    "noteBase": "Bazowy WIT pochodzi z szablonu klasy (L2J); klasa ma bazowe statystyki swojej rasy i typu przez całą ścieżkę.",
+    "noDyeForClass": "Ta klasa nie może założyć dye zmieniających WIT.",
+    "noteDyes": "Dye dodają do statystyki najwyżej +{{cap}}. Na liście są tylko dye tej kroniki, które może założyć wybrana klasa (listy henna z L2J)."
   }
 }

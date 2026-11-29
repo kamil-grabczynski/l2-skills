@@ -224,7 +224,7 @@ export function SkillLevelPage({ data, id, sk, lv, levels, learn }: Props) {
             </section>
           )}
 
-          {resurrectBase(d) !== null && <ResurrectCalc base={resurrectBase(d)!} />}
+          {resurrectBase(d) !== null && <ResurrectCalc data={data} id={Number(id)} lv={lv} base={resurrectBase(d)!} />}
 
           {!sk.p && (d.ht || d.rd) ? <CastTimer data={data} id={Number(id)} d={d} /> : null}
 

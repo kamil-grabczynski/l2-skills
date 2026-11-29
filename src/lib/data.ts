@@ -128,6 +128,18 @@ export function loadDyes(slug: string): Promise<Dye[]> {
   return p;
 }
 
+/** STR, DEX, CON, INT, WIT, MEN of a class: base stats, the same for its whole path and every chronicle. */
+export type BaseStats = Record<"str" | "dex" | "con" | "int" | "wit" | "men", number>;
+let stats: Promise<Record<string, BaseStats>> | null = null;
+/** Base stats of every class. */
+export function loadStats(): Promise<Record<string, BaseStats>> {
+  if (!stats) {
+    stats = getJson<Record<string, BaseStats>>("data/stats.json");
+    stats.catch(() => (stats = null));
+  }
+  return stats;
+}
+
 export const mapUrl = (file: string) => `${BASE}maps/${file}`;
 
 const spawnCache = new Map<string, Promise<Spawns>>();
