@@ -144,7 +144,7 @@ export default function App() {
   const pickChronicle = useCallback(
     async (slug: string) => {
       if (route.skill) {
-        navigate(slug, `skill/${route.skill}`);
+        navigate(slug, route.level ? `skill/${route.skill}/${route.level}` : `skill/${route.skill}`);
         return;
       }
       if (route.book) {
@@ -167,7 +167,7 @@ export default function App() {
         setError(e as Error);
       }
     },
-    [view, cls, data, route.skill, route.book, prefs.wanted, setPrefs],
+    [view, cls, data, route.skill, route.level, route.book, prefs.wanted, setPrefs],
   );
 
   // ---------- derived data ----------
@@ -209,7 +209,7 @@ export default function App() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [view, key, route.skill, route.book]);
+  }, [view, key, route.skill, route.level, route.book]);
 
   // v3: selection stores the skill levels that ARE counted (default: none)
   const [sel, updateSel] = useSelection(cls && activeSlug ? `spcalc:sel3:${activeSlug}:${cls}` : null);
@@ -347,7 +347,7 @@ export default function App() {
   // ---------- render ----------
   const pageRoute =
     view === "loading" ? null
-    : view === "skill" ? "/[chronicle]/skill/[id]"
+    : view === "skill" ? (route.level ? "/[chronicle]/skill/[id]/[level]" : "/[chronicle]/skill/[id]")
     : view === "book" ? "/[chronicle]/book/[id]"
     : view === "calc" ? "/[chronicle]/[class]"
     : "/[chronicle]";
@@ -386,7 +386,7 @@ export default function App() {
         route={pageRoute}
         path={
           view === "loading" ? null
-          : view === "skill" ? `/${activeSlug}/skill/${route.skill}`
+          : view === "skill" ? `/${activeSlug}/skill/${route.skill}${route.level ? `/${route.level}` : ""}`
           : view === "book" ? `/${activeSlug}/book/${route.book}`
           : view === "calc" ? `/${activeSlug}/${cls}`
           : `/${activeSlug}`
@@ -410,7 +410,7 @@ export default function App() {
         />
       )}
 
-      {view === "skill" && data && route.skill && <SkillPage data={data} id={route.skill} cls={lastCls} />}
+      {view === "skill" && data && route.skill && <SkillPage data={data} id={route.skill} level={route.level} cls={lastCls} />}
 
       {view === "book" && data && route.book && <BookPage data={data} id={route.book} cls={lastCls} />}
 

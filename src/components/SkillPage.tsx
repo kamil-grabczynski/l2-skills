@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { ChronicleData, SkillInfo } from "../types";
 import { chainOf, chronicleLabel, defaultClass } from "../lib/data";
-import { hrefFor } from "../lib/route";
+import { hrefFor, skillHref } from "../lib/route";
 import { fmt, fmt1, skillMeta } from "../lib/format";
 import { skillDescription, skillEffect } from "../lib/skillText";
 import { usePersistentState } from "../lib/storage";
@@ -17,20 +17,15 @@ import { BookLink, SkillIcon } from "./ClassIcon";
 import { Landing } from "./Landing";
 import { AttackerPicker } from "./AttackerPicker";
 import { TargetPicker } from "./TargetPicker";
+import { SkillLevelPage, type Learn } from "./SkillLevelPage";
 
 interface Props {
   data: ChronicleData;
   id: string;
+  /** skill level whose page is shown, null = the page of the whole skill */
+  level?: string | null;
   /** class to go back to, null = class picker */
   cls: string | null;
-}
-
-/** Character level, SP and spellbook of one skill level, with every class that learns it on those terms. */
-interface Learn {
-  l: number;
-  sp: number;
-  book: number;
-  classes: string[];
 }
 
 function learnRows(data: ChronicleData, id: number) {
@@ -50,7 +45,7 @@ function learnRows(data: ChronicleData, id: number) {
 }
 
 /** Page of one skill: its levels and, for debuffs, what decides whether it lands. */
-export function SkillPage({ data, id, cls }: Props) {
+export function SkillPage({ data, id, level, cls }: Props) {
   const { t } = useTranslation();
   const sk = data.skills[id];
   const back = (
@@ -67,6 +62,12 @@ export function SkillPage({ data, id, cls }: Props) {
           <p className="hint">{t("skill.missingHint")}</p>
         </section>
       </main>
+    );
+  }
+  if (level && sk.d[level] !== undefined) {
+    const levels = Object.keys(sk.d).map(Number).sort((a, b) => a - b);
+    return (
+      <SkillLevelPage data={data} id={id} sk={sk} lv={Number(level)} levels={levels} learn={learnRows(data, Number(id)).get(Number(level))} />
     );
   }
   return <Content key={`${data.slug}/${id}`} data={data} id={id} sk={sk} cls={cls} back={back} />;
@@ -257,6 +258,7 @@ function Content({ data, id, sk, cls, back }: ContentProps) {
 
       <section className="panel sk-block">
         <h3>{t("skill.levels")}</h3>
+        <p className="hint">{t("lvl.tableHint")}</p>
         <div className="sk-scroll">
           <table className="sk-levels">
             <thead>
@@ -282,7 +284,9 @@ function Content({ data, id, sk, cls, back }: ContentProps) {
               {levels.map((lv) => (
                 <tr key={lv} className={rolls && lv === picked ? "on" : ""}>
                   <td className="n">
-                    <b>{lv}</b>
+                    <a className="lvl-link" href={skillHref(data.slug, id, lv)} title={t("lvl.open")}>
+                      {lv}
+                    </a>
                   </td>
                   <td className="learn">
                     {learn.get(lv)?.map((x) => (

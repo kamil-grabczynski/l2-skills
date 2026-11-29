@@ -1,4 +1,4 @@
-import type { BookInfo, ChronicleData, ChronicleRef, Evolution, Preset, Row, Spawns } from "../types";
+import type { BookInfo, ChronicleData, ChronicleRef, Evolution, Preset, Row, SkillLevel, Spawns } from "../types";
 import i18n from "../i18n";
 
 const BASE = import.meta.env.BASE_URL;
@@ -76,6 +76,20 @@ export function loadBooks(slug: string): Promise<Record<string, BookInfo>> {
     bookCache.set(slug, p);
   }
   return p;
+}
+
+const LEVEL_BUCKETS = 32;
+const levelCache = new Map<string, Promise<Record<string, Record<string, SkillLevel>>>>();
+/** Server data of every level of one skill; a chronicle's skills are split into LEVEL_BUCKETS files. */
+export async function loadSkillLevels(slug: string, id: number | string): Promise<Record<string, SkillLevel>> {
+  const key = `${slug}/${Number(id) % LEVEL_BUCKETS}`;
+  let p = levelCache.get(key);
+  if (!p) {
+    p = getJson<Record<string, Record<string, SkillLevel>>>(`data/levels/${key}.json`);
+    p.catch(() => levelCache.delete(key));
+    levelCache.set(key, p);
+  }
+  return (await p)[id] ?? {};
 }
 
 export const mapUrl = (file: string) => `${BASE}maps/${file}`;

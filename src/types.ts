@@ -127,3 +127,57 @@ export interface Spawns {
   /** npc id -> hunting zones and spawn shapes [map key, x1, y1, x2, y2, …] in map pixels (one point = a spawn spot) */
   npc: Record<string, { z: string[]; s: [string, ...number[]][] }>;
 }
+
+/** public/data/levels/<chronicle>/<id % 32>.json: everything the server data says about one skill level. */
+export interface SkillLevel {
+  /** a = active, p = passive, t = toggle */
+  o?: "a" | "p" | "t";
+  /** internal skill name */
+  in?: string;
+  /** magic level */
+  ml?: number;
+  /** 1 = magic skill, 0 = physical */
+  g?: 0 | 1;
+  mp?: number;
+  hp?: number;
+  /** consumed items: [internal item name, count] */
+  ic?: [string, number][];
+  /** cast (hit) time, cool time after the cast, time in which the cast can be interrupted, reuse: seconds */
+  ht?: number;
+  ct?: number;
+  hc?: number;
+  rd?: number;
+  /** cast range, range at which the cast is cancelled */
+  cr?: number;
+  er?: number;
+  /** target type, affect scope, affect radius, target limit [fixed, random] */
+  tt?: string;
+  as?: string;
+  ar?: number;
+  al?: number[];
+  /** effect point (aggro) */
+  ep?: number;
+  /** activate rate % (-1 = always), level bonus type, resisting stat (men / con), trait or attribute */
+  rt?: number;
+  lb?: number;
+  bp?: string;
+  tr?: string;
+  /** abnormal (buff / debuff) time s, level, type, visual effects, 1 = counts as a debuff */
+  at?: number;
+  alv?: number;
+  ab?: string;
+  av?: string[];
+  db?: 1;
+  /** what the character does after the skill */
+  na?: string;
+  /** mounts it can be used on */
+  rs?: string[];
+  /** 1 = usable in the Olympiad */
+  ol?: 0 | 1;
+  /** use conditions: [condition, ...arguments] */
+  oc?: [string, ...unknown[]][];
+  /** server effect rows */
+  fx?: string[][];
+  /** all effects as text */
+  ef?: string;
+}
