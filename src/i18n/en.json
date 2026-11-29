@@ -528,7 +528,14 @@
     "noDye": "none",
     "gear": "Set and dyes",
     "dyeCap": "dyes count up to +{{cap}}",
-    "noteDex": "Each point of DEX (set, dyes) multiplies Atk. Spd. by 1.009; dyes add at most +5 to a stat. Only the dyes the classes that learn this skill may draw are listed (L2J henna lists: Interlude for C1–Interlude, High Five from Kamael).",
-    "noteWit": "Each point of WIT (set, dyes) multiplies Casting Spd. by 1.05; dyes add at most +5 to a stat. Only the dyes the classes that learn this skill may draw are listed (L2J henna lists: Interlude for C1–Interlude, High Five from Kamael)."
+    "noteDex": "Each point of DEX from the set or dyes multiplies Atk. Spd. by 1.009.",
+    "noteWit": "Each point of WIT from the set or dyes multiplies Casting Spd. by 1.05.",
+    "noteDyes": "Dyes add at most +{{cap}} to a stat. Only the dyes of this chronicle that the classes learning this skill may draw are listed (L2J henna lists: Interlude for C2–Interlude, High Five from Kamael).",
+    "baseAtkNoDye": "Your Atk. Spd. without these buffs and set",
+    "baseCastNoDye": "Your Casting Spd. without these buffs and set",
+    "noteDexNoDye": "Each point of DEX from the set multiplies Atk. Spd. by 1.009.",
+    "noteWitNoDye": "Each point of WIT from the set multiplies Casting Spd. by 1.05.",
+    "noDyeHere": "This chronicle has no dyes.",
+    "noDyeForClass": "The classes that learn this skill may not draw dyes changing {{stat}}."
   }
 }

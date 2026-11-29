@@ -542,7 +542,14 @@
     "noDye": "brak",
     "gear": "Set i dye",
     "dyeCap": "dye liczą się najwyżej do +{{cap}}",
-    "noteDex": "Każdy punkt DEX (set, dye) mnoży Atk. Spd. przez 1,009; dye dodają do statystyki najwyżej +5. Na liście są tylko dye, które mogą założyć klasy uczące się tego skila (listy henna z L2J: Interlude dla C1–Interlude, High Five od Kamael).",
-    "noteWit": "Każdy punkt WIT (set, dye) mnoży Casting Spd. przez 1,05; dye dodają do statystyki najwyżej +5. Na liście są tylko dye, które mogą założyć klasy uczące się tego skila (listy henna z L2J: Interlude dla C1–Interlude, High Five od Kamael)."
+    "noteDex": "Każdy punkt DEX z seta lub dye mnoży Atk. Spd. przez 1,009.",
+    "noteWit": "Każdy punkt WIT z seta lub dye mnoży Casting Spd. przez 1,05.",
+    "noteDyes": "Dye dodają do statystyki najwyżej +{{cap}}. Na liście są tylko dye tej kroniki, które mogą założyć klasy uczące się tego skila (listy henna z L2J: Interlude dla C2–Interlude, High Five od Kamael).",
+    "baseAtkNoDye": "Twoja Atk. Spd. bez tych buffów i seta",
+    "baseCastNoDye": "Twoja Casting Spd. bez tych buffów i seta",
+    "noteDexNoDye": "Każdy punkt DEX z seta mnoży Atk. Spd. przez 1,009.",
+    "noteWitNoDye": "Każdy punkt WIT z seta mnoży Casting Spd. przez 1,05.",
+    "noDyeHere": "W tej kronice nie ma dye.",
+    "noDyeForClass": "Klasy uczące się tego skila nie mogą założyć dye zmieniających {{stat}}."
   }
 }

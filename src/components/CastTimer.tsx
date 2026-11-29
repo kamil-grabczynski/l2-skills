@@ -292,7 +292,11 @@ export function CastTimer({ data, id, d }: { data: ChronicleData; id: number; d:
       <h3>{t("cast.title")}</h3>
       <div className="cast-inputs">
         <NumberField
-          label={magic ? t("cast.baseCast") : t("cast.baseAtk")}
+          label={
+            dyeOptions.length
+              ? magic ? t("cast.baseCast") : t("cast.baseAtk")
+              : magic ? t("cast.baseCastNoDye") : t("cast.baseAtkNoDye")
+          }
           value={base}
           min={1}
           max={magic ? MAX_CAST_SPD : MAX_ATK_SPD}
@@ -422,7 +426,16 @@ export function CastTimer({ data, id, d }: { data: ChronicleData; id: number; d:
       )}
       <ul className="sk-notes">
         <li>{magic ? t("cast.noteMagic") : t("cast.notePhysical")}</li>
-        <li>{magic ? t("cast.noteWit") : t("cast.noteDex")}</li>
+        {setList.length + dyeOptions.length > 0 && (
+          <li>
+            {dyeOptions.length
+              ? magic ? t("cast.noteWit") : t("cast.noteDex")
+              : `${magic ? t("cast.noteWitNoDye") : t("cast.noteDexNoDye")} ${
+                  dyeData?.slug === slug && dyeData.list.length ? t("cast.noDyeForClass", { stat: attr.toUpperCase() }) : t("cast.noDyeHere")
+                }`}
+          </li>
+        )}
+        {dyeOptions.length > 0 && <li>{t("cast.noteDyes", { cap: DYE_CAP })}</li>}
         <li>{t("cast.noteOwn")}</li>
         <li>{t("cast.noteStack")}</li>
         <li>{t("cast.noteSource", { atk: MAX_ATK_SPD, cast: MAX_CAST_SPD })}</li>
