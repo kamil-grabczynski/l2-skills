@@ -513,14 +513,14 @@
   },
   "cast": {
     "title": "Czas rzucania i odnowienie z buffami",
-    "baseAtk": "Twoja Atk. Spd. bez tych buffów",
-    "baseCast": "Twoja Casting Spd. bez tych buffów",
+    "baseAtk": "Twoja Atk. Spd. bez tych buffów, seta i dye",
+    "baseCast": "Twoja Casting Spd. bez tych buffów, seta i dye",
     "weapon": "Broń",
     "anyWeapon": "dowolna",
     "shot": "Spiritshot / Blessed Spiritshot",
     "clear": "Wyczyść buffy",
     "base": "Bazowo",
-    "now": "Z buffami",
+    "now": "Wynik",
     "total": "Rzucanie + odpoczynek",
     "buffs": "Buffy",
     "debuffs": "Debuffy na tobie",
@@ -535,6 +535,14 @@
     "noteOwn": "Buffy, które mogą rzucić na ciebie inni, oraz przełączane i własne buffy klas, które uczą się tego skila (wraz z ich poprzednimi klasami). Debuffy to to, co mogą rzucić na ciebie wrogowie.",
     "noteStack": "Buffy z jednej grupy (np. Haste i Chant of Fury) się nie sumują: wybranie jednego wyłącza drugi. Procenty mnożą się przez siebie; każdy buff zaczyna od najwyższego poziomu, inny wybierzesz z listy obok.",
     "noteSource": "Wzory emulatora serwera L2J: Atk. Spd. ma limit {{atk}}, Casting Spd. {{cast}}, a rzucanie trwające bazowo 0,5 s lub dłużej nie spada poniżej 0,5 s. Serwer może mieć inne wartości.",
-    "level": "Poziom {{name}}"
+    "level": "Poziom {{name}}",
+    "set": "Set zbroi",
+    "noSet": "bez bonusu seta",
+    "dye": "Dye {{n}}",
+    "noDye": "brak",
+    "gear": "Set i dye",
+    "dyeCap": "dye liczą się najwyżej do +{{cap}}",
+    "noteDex": "Każdy punkt DEX (set, dye) mnoży Atk. Spd. przez 1,009; dye dodają do statystyki najwyżej +5. Na liście są tylko dye, które mogą założyć klasy uczące się tego skila (listy henna z L2J: Interlude dla C1–Interlude, High Five od Kamael).",
+    "noteWit": "Każdy punkt WIT (set, dye) mnoży Casting Spd. przez 1,05; dye dodają do statystyki najwyżej +5. Na liście są tylko dye, które mogą założyć klasy uczące się tego skila (listy henna z L2J: Interlude dla C1–Interlude, High Five od Kamael)."
   }
 }

@@ -200,3 +200,23 @@ export interface Buff {
   /** effects per level when the buff has more than one level */
   l?: Record<string, [string, number, string][]>;
 }
+
+/** public/data/sets/<chronicle>.json: armor sets that change Atk. Spd., Casting Spd., DEX or WIT. */
+export interface ArmorSet {
+  n: string;
+  /** Atk. Spd. / Casting Spd. percent */
+  a?: number;
+  c?: number;
+  dex?: number;
+  wit?: number;
+}
+
+/** public/data/dyes/<chronicle>.json: dyes (henna) and the classes that may draw them. */
+export interface Dye {
+  /** dye item id */
+  id: number;
+  /** stat -> change */
+  s: Partial<Record<"str" | "dex" | "con" | "int" | "wit" | "men", number>>;
+  /** class keys of the chronicle data */
+  c: string[];
+}

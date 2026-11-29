@@ -782,6 +782,9 @@ input[type=checkbox]:indeterminate::after { content: ""; position: absolute; lef
 .lvl-fx td.n { white-space: normal; }
 .cast-inputs { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 14px; }
 .cast-inputs .num-field { width: 220px; }
+.cast-inputs .cast-set { width: 340px; max-width: 100%; }
+.cast-inputs .cast-dye { width: 150px; }
+.cast-cap { display: block; color: var(--bad); font-size: 11px; }
 .cast-check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); padding-bottom: 8px; cursor: pointer; }
 .cast-inputs .sk-reset { padding: 6px 10px; font-size: 12px; margin-bottom: 2px; }
 .cast-result { max-width: 560px; }

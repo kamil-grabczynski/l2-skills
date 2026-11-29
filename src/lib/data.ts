@@ -1,4 +1,4 @@
-import type { BookInfo, Buff, ChronicleData, ChronicleRef, Evolution, Preset, Row, SkillLevel, Spawns } from "../types";
+import type { ArmorSet, BookInfo, Buff, ChronicleData, Dye, ChronicleRef, Evolution, Preset, Row, SkillLevel, Spawns } from "../types";
 import i18n from "../i18n";
 
 const BASE = import.meta.env.BASE_URL;
@@ -100,6 +100,30 @@ export function loadBuffs(slug: string): Promise<Buff[]> {
     p = getJson<Buff[]>(`data/buffs/${slug}.json`);
     p.catch(() => buffCache.delete(slug));
     buffCache.set(slug, p);
+  }
+  return p;
+}
+
+const setCache = new Map<string, Promise<ArmorSet[]>>();
+/** Armor sets of the chronicle that change attack or casting speed, DEX or WIT. */
+export function loadSets(slug: string): Promise<ArmorSet[]> {
+  let p = setCache.get(slug);
+  if (!p) {
+    p = getJson<ArmorSet[]>(`data/sets/${slug}.json`);
+    p.catch(() => setCache.delete(slug));
+    setCache.set(slug, p);
+  }
+  return p;
+}
+
+const dyeCache = new Map<string, Promise<Dye[]>>();
+/** Dyes of the chronicle and the classes that may draw them. */
+export function loadDyes(slug: string): Promise<Dye[]> {
+  let p = dyeCache.get(slug);
+  if (!p) {
+    p = getJson<Dye[]>(`data/dyes/${slug}.json`);
+    p.catch(() => dyeCache.delete(slug));
+    dyeCache.set(slug, p);
   }
   return p;
 }

@@ -499,14 +499,14 @@
   },
   "cast": {
     "title": "Cast time and reuse with buffs",
-    "baseAtk": "Your Atk. Spd. without these buffs",
-    "baseCast": "Your Casting Spd. without these buffs",
+    "baseAtk": "Your Atk. Spd. without these buffs, set and dyes",
+    "baseCast": "Your Casting Spd. without these buffs, set and dyes",
     "weapon": "Weapon",
     "anyWeapon": "any",
     "shot": "Spiritshot / Blessed Spiritshot",
     "clear": "Clear buffs",
     "base": "Base",
-    "now": "With buffs",
+    "now": "Result",
     "total": "Cast + recovery",
     "buffs": "Buffs",
     "debuffs": "Debuffs on you",
@@ -521,6 +521,14 @@
     "noteOwn": "Buffs that others cast on you, plus toggles and self buffs of the classes that learn this skill (along their class path). Debuffs are what enemies can cast on you.",
     "noteStack": "Buffs of one group (e.g. Haste and Chant of Fury) do not stack: picking one turns the other off. Percentages multiply each other; each buff starts at its highest level, the list next to it picks another.",
     "noteSource": "Formulas of the L2J server emulator: Atk. Spd. is capped at {{atk}}, Casting Spd. at {{cast}}, and a cast of 0.5 s or more never gets shorter than 0.5 s. A server may use other values.",
-    "level": "Level of {{name}}"
+    "level": "Level of {{name}}",
+    "set": "Armor set",
+    "noSet": "no set bonus",
+    "dye": "Dye {{n}}",
+    "noDye": "none",
+    "gear": "Set and dyes",
+    "dyeCap": "dyes count up to +{{cap}}",
+    "noteDex": "Each point of DEX (set, dyes) multiplies Atk. Spd. by 1.009; dyes add at most +5 to a stat. Only the dyes the classes that learn this skill may draw are listed (L2J henna lists: Interlude for C1–Interlude, High Five from Kamael).",
+    "noteWit": "Each point of WIT (set, dyes) multiplies Casting Spd. by 1.05; dyes add at most +5 to a stat. Only the dyes the classes that learn this skill may draw are listed (L2J henna lists: Interlude for C1–Interlude, High Five from Kamael)."
   }
 }
