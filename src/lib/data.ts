@@ -182,14 +182,32 @@ export function buildRows(data: ChronicleData, chain: string[]): Row[] {
 
 export const maxLevelOf = (rows: Row[]) => rows.reduce((m, r) => Math.max(m, r.l), 1);
 
-/** One preset per profession in the path (until the next class change) plus the whole range. */
+/**
+ * One preset per profession in the path (until the next class change), then the classes the current one can
+ * change into (picking one switches to it); a class with no further profession gets the whole range instead.
+ */
 export function presetsFor(data: ChronicleData, chain: string[], maxLv: number): Preset[] {
   const out: Preset[] = chain.map((c, i) => ({
     label: data.classes[c].name,
     from: TIER_START[i] ?? 1,
     to: TIER_START[i + 1] ? Math.min(TIER_START[i + 1] - 1, maxLv) : maxLv,
   }));
-  out.push({ label: null, from: 1, to: maxLv });
+  const last = chain[chain.length - 1];
+  const next = Object.keys(data.classes).filter((c) => data.classes[c].parent === last);
+  if (!next.length) {
+    out.push({ label: null, from: 1, to: maxLv });
+    return out;
+  }
+  const i = chain.length;
+  for (const c of next) {
+    const top = maxLevelOf(buildRows(data, [...chain, c]));
+    out.push({
+      label: data.classes[c].name,
+      cls: c,
+      from: TIER_START[i] ?? 1,
+      to: TIER_START[i + 1] ? Math.min(TIER_START[i + 1] - 1, top) : top,
+    });
+  }
   return out;
 }
 

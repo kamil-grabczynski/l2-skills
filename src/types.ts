@@ -90,6 +90,8 @@ export interface LevelRange {
 export interface Preset extends LevelRange {
   /** class name, null = the whole range */
   label: string | null;
+  /** next-profession class this preset switches to (its own skills are not in the current path) */
+  cls?: string;
 }
 
 /** Skill levels counted in the SP sum: "id:lv" -> 1. Nothing is selected by default. */

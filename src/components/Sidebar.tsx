@@ -65,9 +65,9 @@ export function Sidebar(p: Props) {
           {p.presets.map((pr) => (
             <button
               type="button"
-              key={pr.label ?? "all"}
-              aria-pressed={pr.from === p.range.from && pr.to === p.range.to}
-              onClick={() => p.onRange({ from: pr.from, to: pr.to })}
+              key={pr.cls ?? pr.label ?? "all"}
+              aria-pressed={!pr.cls && pr.from === p.range.from && pr.to === p.range.to}
+              onClick={() => (pr.cls ? p.onPickClass(pr.cls) : p.onRange({ from: pr.from, to: pr.to }))}
             >
               {pr.label ?? t("sidebar.wholeRange")}
               <small>
