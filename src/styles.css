@@ -214,8 +214,10 @@ button { cursor: pointer; }
 .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 4px; }
 .presets button {
   border: 1px solid #2a3344; background: rgba(0, 0, 0, .3); border-radius: 4px; padding: 6px 4px 5px; font-size: 12px; font-weight: 600; color: var(--text-2);
-  display: flex; flex-direction: column; align-items: center; line-height: 1.2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2;
 }
+.presets-next { display: flex; flex-direction: column; gap: 4px; }
+.presets-next button { flex: 1; }
 .presets button small { color: var(--muted); font-size: 10px; font-weight: 500; margin-top: 2px; }
 .presets button:hover { border-color: var(--bronze-500); color: var(--gold-100); }
 .presets button[aria-pressed="true"] {

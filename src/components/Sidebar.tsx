@@ -62,19 +62,35 @@ export function Sidebar(p: Props) {
       <div className="field">
         <span className="label">{t("sidebar.levelRange")}</span>
         <div className="presets">
-          {p.presets.map((pr) => (
-            <button
-              type="button"
-              key={pr.cls ?? pr.label ?? "all"}
-              aria-pressed={!pr.cls && pr.from === p.range.from && pr.to === p.range.to}
-              onClick={() => (pr.cls ? p.onPickClass(pr.cls) : p.onRange({ from: pr.from, to: pr.to }))}
-            >
-              {pr.label ?? t("sidebar.wholeRange")}
-              <small>
-                {pr.from}–{pr.to}
-              </small>
-            </button>
-          ))}
+          {p.presets
+            .filter((pr) => !pr.cls)
+            .map((pr) => (
+              <button
+                type="button"
+                key={pr.label ?? "all"}
+                aria-pressed={pr.from === p.range.from && pr.to === p.range.to}
+                onClick={() => p.onRange({ from: pr.from, to: pr.to })}
+              >
+                {pr.label ?? t("sidebar.wholeRange")}
+                <small>
+                  {pr.from}–{pr.to}
+                </small>
+              </button>
+            ))}
+          {p.presets.some((pr) => pr.cls) && (
+            <div className="presets-next">
+              {p.presets
+                .filter((pr) => pr.cls)
+                .map((pr) => (
+                  <button type="button" key={pr.cls} onClick={() => p.onPickClass(pr.cls!)}>
+                    {pr.label}
+                    <small>
+                      {pr.from}–{pr.to}
+                    </small>
+                  </button>
+                ))}
+            </div>
+          )}
         </div>
         <div className="range-row">
           <label>
