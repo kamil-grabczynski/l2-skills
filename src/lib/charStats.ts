@@ -73,6 +73,42 @@ export function classStats(t: Template, s: BaseStats, level: number): CharStats 
   };
 }
 
+/** One factor of a stat: its value and what it comes from (bstat.src.<key> with the params). */
+export interface Factor {
+  v: number;
+  /** "²" when the factor is squared */
+  pow?: 2;
+  /** "+" when the factor is added instead of multiplied */
+  add?: 1;
+  k: string;
+  p?: Record<string, number>;
+}
+
+/** What makes up each stat of classStats, with the numbers of this class and level. */
+export function statFactors(t: Template, s: BaseStats, level: number): Record<StatKey, Factor[]> {
+  const lv: Factor = { v: (level + 89) / 100, k: "level", p: { level } };
+  const lv2: Factor = { ...lv, pow: 2 };
+  const stat = (k: keyof BaseStats, f: (v: number) => number, pow?: 2): Factor => ({ v: f(s[k]), pow, k: k, p: { value: s[k] } });
+  const pool_ = (v: number[]): Factor => ({ v: Math.round(pool(t, v, level) * 100) / 100, k: "pool", p: { level } });
+  const dexRoot: Factor = { v: Math.round(Math.sqrt(s.dex) * 6 * 100) / 100, k: "dexRoot", p: { value: s.dex } };
+  return {
+    hp: [pool_(t.hp), stat("con", conBonus)],
+    mp: [pool_(t.mp), stat("men", menBonus)],
+    cp: [pool_(t.cp), stat("con", conBonus)],
+    pAtk: [{ v: t.pa, k: "fist" }, stat("str", strBonus), lv],
+    mAtk: [{ v: t.ma, k: "fist" }, stat("int", intBonus, 2), lv2],
+    pDef: [{ v: t.pd, k: "naked" }, lv],
+    mDef: [{ v: t.md, k: "noJewels" }, stat("men", menBonus), lv],
+    acc: [dexRoot, { v: level, add: 1, k: "levelAdd" }],
+    eva: [dexRoot, { v: level, add: 1, k: "levelAdd" }],
+    crit: [{ v: 40, k: "critBase" }, stat("dex", dexBonus)],
+    atkSpd: [{ v: t.as, k: "fist" }, stat("dex", dexBonus)],
+    castSpd: [{ v: t.cs, k: "castBase" }, stat("wit", witBonus)],
+    speed: [{ v: t.run, k: "run" }, stat("dex", dexBonus)],
+    block: [{ v: SHIELD_RATE, k: "shield" }, stat("dex", dexBonus)],
+  };
+}
+
 /** Server effects that change a stat of the buff page. */
 const FX_STAT: Record<string, StatKey> = {
   "P Max Hp": "hp",

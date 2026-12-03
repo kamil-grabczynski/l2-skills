@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ChronicleData, SkillLevel } from "../types";
 import { defaultClass, depthOf, loadStats, loadTemplates, TIER_START, type BaseStats } from "../lib/data";
-import { classStats, maxLevelFor, OPTIONAL_STATS, SHIELD_RATE, STAT_KEYS, statEffects, withBuff, type StatKey, type Template } from "../lib/charStats";
+import { classStats, maxLevelFor, statFactors, type Factor, OPTIONAL_STATS, SHIELD_RATE, STAT_KEYS, statEffects, withBuff, type StatKey, type Template } from "../lib/charStats";
 import { fmt } from "../lib/format";
 import { usePersistentState } from "../lib/storage";
 import { ClassSelect } from "./ClassSelect";
@@ -68,6 +68,16 @@ export function BuffStats({ data, d }: { data: ChronicleData; d: SkillLevel }) {
   const template = tpl ? tpl.templates[cls] : undefined;
   const attrs = tpl ? tpl.stats[cls] : undefined;
   const computed = template && attrs ? classStats(template, attrs, level) : null;
+  const factors = template && attrs ? statFactors(template, attrs, level) : null;
+  /** "20% (any shield) × 1,01 (DEX 21 bonus)" */
+  const explain = (k: StatKey, list: Factor[]) =>
+    list
+      .map((f, i) => {
+        const v = `${fmt(f.v)}${k === "block" && i === 0 ? "%" : ""}${f.pow ? "²" : ""}`;
+        const sign = i === 0 ? "" : f.add ? " + " : " × ";
+        return `${sign}${v} (${t(`bstat.src.${f.k as "level"}`, f.p ?? {})})`;
+      })
+      .join("");
   const affected = new Set(fx.map((f) => f.stat));
   const label = (k: StatKey) => (k === "block" ? t("bstat.block") : LABEL[k]);
   const rows = STAT_KEYS.filter((k) => !OPTIONAL_STATS.has(k) || affected.has(k));
@@ -146,7 +156,12 @@ export function BuffStats({ data, d }: { data: ChronicleData; d: SkillLevel }) {
                 const u = unit(k);
                 return (
                   <tr key={k} className={mine.length ? "hit" : undefined}>
-                    <th>{label(k)}</th>
+                    <th title={factors ? explain(k, factors[k]) : undefined}>
+                      {label(k)}
+                      {mine.length > 0 && factors && (
+                        <small className="buff-src">{own[k] !== undefined ? t("bstat.src.own") : explain(k, factors[k])}</small>
+                      )}
+                    </th>
                     <td className={`n${saved.on && diff > 0 ? " faster" : saved.on && diff < 0 ? " slower" : ""}`}>
                       {saved.on && mine.length ? (
                         <>

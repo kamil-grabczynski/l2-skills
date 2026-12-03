@@ -588,7 +588,27 @@
     "noteOnly": "Zmiany z bronią lub zbroją w nawiasie działają tylko z nią – tabela liczy je tak, jakby była założona.",
     "other": "Pozostałe efekty tego poziomu (opis wyżej) nie zmieniają statystyk z tabeli.",
     "block": "Szansa bloku tarczą",
-    "noteShield": "Szansa bloku liczona z dowolną tarczą: każda tarcza ma bazowo {{rate}}% szansy bloku, mnożone przez bonus DEX klasy (1,009 za punkt), a buff mnoży wynik (L2J). Przy ataku z łuku szansa jest jeszcze ×1,3. „pp” to punkty procentowe."
+    "noteShield": "Szansa bloku liczona z dowolną tarczą: każda tarcza ma bazowo {{rate}}% szansy bloku, mnożone przez bonus DEX klasy (1,009 za punkt), a buff mnoży wynik (L2J). Przy ataku z łuku szansa jest jeszcze ×1,3. „pp” to punkty procentowe.",
+    "src": {
+      "level": "poziom {{level}}: ({{level}} + 89) ÷ 100",
+      "pool": "klasa na poziomie {{level}}",
+      "con": "bonus CON {{value}}",
+      "men": "bonus MEN {{value}}",
+      "str": "bonus STR {{value}}",
+      "int": "bonus INT {{value}}",
+      "dex": "bonus DEX {{value}}",
+      "wit": "bonus WIT {{value}}",
+      "fist": "bez broni",
+      "naked": "bez zbroi",
+      "noJewels": "bez biżuterii",
+      "dexRoot": "√DEX {{value}} × 6",
+      "levelAdd": "poziom",
+      "critBase": "bazowo",
+      "castBase": "bazowo",
+      "run": "rasa i typ klasy",
+      "shield": "każda tarcza",
+      "own": "twoja wpisana wartość"
+    }
   },
   "title": {
     "skill": "Skill",

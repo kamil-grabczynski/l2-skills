@@ -574,7 +574,27 @@
     "noteOnly": "Changes with a weapon or armor in brackets only work with it – the table counts them as if it were equipped.",
     "other": "The other effects of this level (described above) do not change the stats in the table.",
     "block": "Shield block chance",
-    "noteShield": "Block chance with any shield: every shield has a base {{rate}}% block rate, multiplied by the class's DEX bonus (1.009 per point), and the buff multiplies the result (L2J). Against bow attacks the chance is ×1.3 more. “pp” means percentage points."
+    "noteShield": "Block chance with any shield: every shield has a base {{rate}}% block rate, multiplied by the class's DEX bonus (1.009 per point), and the buff multiplies the result (L2J). Against bow attacks the chance is ×1.3 more. “pp” means percentage points.",
+    "src": {
+      "level": "level {{level}}: ({{level}} + 89) ÷ 100",
+      "pool": "class at level {{level}}",
+      "con": "CON {{value}} bonus",
+      "men": "MEN {{value}} bonus",
+      "str": "STR {{value}} bonus",
+      "int": "INT {{value}} bonus",
+      "dex": "DEX {{value}} bonus",
+      "wit": "WIT {{value}} bonus",
+      "fist": "no weapon",
+      "naked": "no armor",
+      "noJewels": "no jewelry",
+      "dexRoot": "√DEX {{value}} × 6",
+      "levelAdd": "level",
+      "critBase": "base",
+      "castBase": "base",
+      "run": "race and class type",
+      "shield": "any shield",
+      "own": "your typed value"
+    }
   },
   "title": {
     "skill": "Skill",
