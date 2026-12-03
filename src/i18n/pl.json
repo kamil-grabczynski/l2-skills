@@ -572,6 +572,22 @@
     "noDyeForClass": "Ta klasa nie może założyć dye zmieniających WIT.",
     "noteDyes": "Dye dodają do statystyki najwyżej +{{cap}}. Na liście są tylko dye tej kroniki, które może założyć wybrana klasa (listy henna z L2J)."
   },
+  "bstat": {
+    "title": "Statystyki postaci z tym buffem",
+    "level": "Poziom postaci",
+    "with": "Z buffem",
+    "withBuff": "Z buffem",
+    "withoutBuff": "Bez buffa",
+    "change": "Zmiana",
+    "own": "Twoje {{stat}} bez buffa",
+    "reset": "Przywróć wartości klasy",
+    "noData": "Brak szablonu tej klasy – nie da się policzyć jej statystyk.",
+    "noStats": "Ten poziom nie zmienia liczbowych statystyk postaci (HP, P. Atk., szybkości…) – jego działanie opisuje efekt wyżej.",
+    "noteBase": "Wartości klasy to postać bez ekwipunku i innych buffów, liczona wzorami L2J z szablonu klasy (bazowe STR–MEN, HP/MP/CP na poziom). Z ekwipunkiem wpisz swoje wartości w polach wyżej – buff procentowy liczy się od całej wartości.",
+    "noteOrder": "Procenty mnożą wartość, stałe dodatki dochodzą po nich (kolejność funkcji L2J); wynik zaokrąglony w dół jak w kliencie gry.",
+    "noteOnly": "Zmiany z bronią lub zbroją w nawiasie działają tylko z nią – tabela liczy je tak, jakby była założona.",
+    "other": "Pozostałe efekty tego poziomu (opis wyżej) nie zmieniają statystyk z tabeli."
+  },
   "title": {
     "skill": "Skill",
     "calc": "{{cls}} – kalkulator SP"

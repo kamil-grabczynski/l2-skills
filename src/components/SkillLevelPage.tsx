@@ -9,6 +9,7 @@ import { skillDescription, skillEffect } from "../lib/skillText";
 import { BookLink, SkillIcon } from "./ClassIcon";
 import { CastTimer } from "./CastTimer";
 import { ResurrectCalc, resurrectBase } from "./ResurrectCalc";
+import { BuffStats } from "./BuffStats";
 
 /** Character level, SP and spellbook of one skill level, with every class that learns it on those terms. */
 export interface Learn {
@@ -225,6 +226,8 @@ export function SkillLevelPage({ data, id, sk, lv, levels, learn }: Props) {
           )}
 
           {resurrectBase(d) !== null && <ResurrectCalc data={data} id={Number(id)} lv={lv} base={resurrectBase(d)!} />}
+
+          {!sk.p && !d.db && (d.at || d.o === "t") ? <BuffStats data={data} d={d} /> : null}
 
           {!sk.p && (d.ht || d.rd) ? <CastTimer data={data} id={Number(id)} d={d} /> : null}
 

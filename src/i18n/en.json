@@ -558,6 +558,22 @@
     "noDyeForClass": "This class cannot draw dyes that change WIT.",
     "noteDyes": "Dyes add at most +{{cap}} to a stat. Only the dyes of this chronicle that the picked class may draw are listed (L2J henna lists)."
   },
+  "bstat": {
+    "title": "Character stats with this buff",
+    "level": "Character level",
+    "with": "With the buff",
+    "withBuff": "With the buff",
+    "withoutBuff": "Without the buff",
+    "change": "Change",
+    "own": "Your {{stat}} without the buff",
+    "reset": "Back to the class values",
+    "noData": "No template for this class – its stats cannot be calculated.",
+    "noStats": "This level changes no numeric character stats (HP, P. Atk., speeds…) – the effect above describes what it does.",
+    "noteBase": "Class values are a character without gear or other buffs, calculated with the L2J formulas from the class template (base STR–MEN, HP/MP/CP per level). With gear, type your own values in the fields above – a percent buff counts from the whole value.",
+    "noteOrder": "Percents multiply the value, flat bonuses are added after them (L2J function order); the result is rounded down as in the game client.",
+    "noteOnly": "Changes with a weapon or armor in brackets only work with it – the table counts them as if it were equipped.",
+    "other": "The other effects of this level (described above) do not change the stats in the table."
+  },
   "title": {
     "skill": "Skill",
     "calc": "{{cls}} – SP calculator"

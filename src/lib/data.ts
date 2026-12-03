@@ -1,5 +1,6 @@
 import type { ArmorSet, BookInfo, Buff, ChronicleData, Dye, ChronicleRef, Evolution, Preset, Row, SkillLevel, Spawns } from "../types";
 import i18n from "../i18n";
+import type { Template } from "./charStats";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -138,6 +139,16 @@ export function loadStats(): Promise<Record<string, BaseStats>> {
     stats.catch(() => (stats = null));
   }
   return stats;
+}
+
+let templates: Promise<Record<string, Template>> | null = null;
+/** HP / MP / CP, base P.Atk, speeds… of every class (player templates). */
+export function loadTemplates(): Promise<Record<string, Template>> {
+  if (!templates) {
+    templates = getJson<Record<string, Template>>("data/templates.json");
+    templates.catch(() => (templates = null));
+  }
+  return templates;
 }
 
 export const mapUrl = (file: string) => `${BASE}maps/${file}`;

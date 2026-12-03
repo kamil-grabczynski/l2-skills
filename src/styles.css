@@ -794,6 +794,8 @@ input[type=checkbox]:indeterminate::after { content: ""; position: absolute; lef
 .cast-result td.n, .cast-result th.n { text-align: right; width: 25%; }
 .cast-result td.faster b { color: var(--good); }
 .cast-result td.slower b { color: var(--bad); }
+.buff-stats tr.hit th { color: var(--gold-300); }
+.buff-stats .buff-fx { display: block; color: var(--muted); font-size: 11px; }
 .cast-timer h4 { margin: 16px 0 8px; font: 700 11.5px/1.3 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-300); }
 .buffs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
 .buff {
