@@ -579,14 +579,16 @@
     "withBuff": "Z buffem",
     "withoutBuff": "Bez buffa",
     "change": "Zmiana",
-    "own": "Twoje {{stat}} bez buffa",
+    "own": "{{stat}} – twoja wartość bez buffa",
     "reset": "Przywróć wartości klasy",
     "noData": "Brak szablonu tej klasy – nie da się policzyć jej statystyk.",
     "noStats": "Ten poziom nie zmienia liczbowych statystyk postaci (HP, P. Atk., szybkości…) – jego działanie opisuje efekt wyżej.",
     "noteBase": "Wartości klasy to postać bez ekwipunku i innych buffów, liczona wzorami L2J z szablonu klasy (bazowe STR–MEN, HP/MP/CP na poziom). Z ekwipunkiem wpisz swoje wartości w polach wyżej – buff procentowy liczy się od całej wartości.",
     "noteOrder": "Procenty mnożą wartość, stałe dodatki dochodzą po nich (kolejność funkcji L2J); wynik zaokrąglony w dół jak w kliencie gry.",
     "noteOnly": "Zmiany z bronią lub zbroją w nawiasie działają tylko z nią – tabela liczy je tak, jakby była założona.",
-    "other": "Pozostałe efekty tego poziomu (opis wyżej) nie zmieniają statystyk z tabeli."
+    "other": "Pozostałe efekty tego poziomu (opis wyżej) nie zmieniają statystyk z tabeli.",
+    "block": "Szansa bloku tarczą",
+    "noteShield": "Szansa bloku liczona z dowolną tarczą: każda tarcza ma bazowo {{rate}}% szansy bloku, mnożone przez bonus DEX klasy (1,009 za punkt), a buff mnoży wynik (L2J). Przy ataku z łuku szansa jest jeszcze ×1,3. „pp” to punkty procentowe."
   },
   "title": {
     "skill": "Skill",

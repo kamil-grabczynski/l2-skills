@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ChronicleData, SkillLevel } from "../types";
 import { defaultClass, depthOf, loadStats, loadTemplates, TIER_START, type BaseStats } from "../lib/data";
-import { classStats, maxLevelFor, STAT_KEYS, statEffects, withBuff, type StatKey, type Template } from "../lib/charStats";
+import { classStats, maxLevelFor, OPTIONAL_STATS, SHIELD_RATE, STAT_KEYS, statEffects, withBuff, type StatKey, type Template } from "../lib/charStats";
 import { fmt } from "../lib/format";
 import { usePersistentState } from "../lib/storage";
 import { ClassSelect } from "./ClassSelect";
 import { NumberField } from "./NumberField";
 
-/** Names of the stats as the game shows them. */
-const LABEL: Record<StatKey, string> = {
+/** Names of the stats as the game shows them; the block chance has none there. */
+const LABEL: Record<Exclude<StatKey, "block">, string> = {
   hp: "Max HP",
   mp: "Max MP",
   cp: "Max CP",
@@ -35,8 +35,9 @@ interface Saved {
 }
 const SAVED: Saved = { cls: {}, level: 40, on: true, own: { key: "", v: {} } };
 
-/** The client shows whole numbers. */
-const shown = (n: number) => Math.floor(n + 1e-9);
+/** The client shows whole numbers; the block chance is a percent with one decimal. */
+const shown = (k: StatKey, n: number) => (k === "block" ? Math.round(n * 10) / 10 : Math.floor(n + 1e-9));
+const unit = (k: StatKey) => (k === "block" ? "%" : "");
 const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : "±"}${fmt(Math.abs(n))}`;
 
 /** Stats of a picked class with and without the buff of this skill level. */
@@ -68,6 +69,8 @@ export function BuffStats({ data, d }: { data: ChronicleData; d: SkillLevel }) {
   const attrs = tpl ? tpl.stats[cls] : undefined;
   const computed = template && attrs ? classStats(template, attrs, level) : null;
   const affected = new Set(fx.map((f) => f.stat));
+  const label = (k: StatKey) => (k === "block" ? t("bstat.block") : LABEL[k]);
+  const rows = STAT_KEYS.filter((k) => !OPTIONAL_STATS.has(k) || affected.has(k));
   const onlyLabel = (only: string) =>
     only
       .split(", ")
@@ -112,10 +115,11 @@ export function BuffStats({ data, d }: { data: ChronicleData; d: SkillLevel }) {
             {STAT_KEYS.filter((k) => affected.has(k)).map((k) => (
               <NumberField
                 key={k}
-                label={t("bstat.own", { stat: LABEL[k] })}
-                value={own[k] ?? shown(computed[k])}
+                label={t("bstat.own", { stat: label(k) })}
+                value={own[k] ?? shown(k, computed[k])}
                 min={0}
-                max={999999}
+                max={k === "block" ? 100 : 999999}
+                suffix={unit(k) || undefined}
                 onChange={(v) => setOwn(k, v)}
               />
             ))}
@@ -134,27 +138,35 @@ export function BuffStats({ data, d }: { data: ChronicleData; d: SkillLevel }) {
               </tr>
             </thead>
             <tbody>
-              {STAT_KEYS.map((k) => {
+              {rows.map((k) => {
                 const mine = fx.filter((f) => f.stat === k);
-                const base = own[k] ?? shown(computed[k]);
-                const now = shown(withBuff(base, mine));
-                const diff = now - base;
+                const base = own[k] ?? shown(k, computed[k]);
+                const now = shown(k, withBuff(base, mine));
+                const diff = Math.round((now - base) * 10) / 10;
+                const u = unit(k);
                 return (
                   <tr key={k} className={mine.length ? "hit" : undefined}>
-                    <th>{LABEL[k]}</th>
+                    <th>{label(k)}</th>
                     <td className={`n${saved.on && diff > 0 ? " faster" : saved.on && diff < 0 ? " slower" : ""}`}>
                       {saved.on && mine.length ? (
                         <>
-                          {fmt(base)} → <b>{fmt(now)}</b>
+                          {fmt(base)}
+                          {u} → <b>
+                            {fmt(now)}
+                            {u}
+                          </b>
                         </>
                       ) : (
-                        <b>{fmt(base)}</b>
+                        <b>
+                          {fmt(base)}
+                          {u}
+                        </b>
                       )}
                     </td>
                     <td className="n">
                       {mine.length ? (
                         <>
-                          {saved.on ? signed(diff) : "—"}
+                          {saved.on ? signed(diff) + (u && " pp") : "—"}
                           <small className="buff-fx">
                             {mine
                               .map((f) => `${f.value > 0 ? "+" : "−"}${fmt(Math.abs(f.value))}${f.per ? "%" : ""}${f.only ? ` (${onlyLabel(f.only)})` : ""}`)
@@ -174,6 +186,7 @@ export function BuffStats({ data, d }: { data: ChronicleData; d: SkillLevel }) {
         <li>{t("bstat.noteBase")}</li>
         <li>{t("bstat.noteOrder")}</li>
         {fx.some((f) => f.only) && <li>{t("bstat.noteOnly")}</li>}
+        {affected.has("block") && <li>{t("bstat.noteShield", { rate: SHIELD_RATE })}</li>}
         {other.length > 0 && <li>{t("bstat.other")}</li>}
       </ul>
     </section>

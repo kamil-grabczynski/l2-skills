@@ -565,14 +565,16 @@
     "withBuff": "With the buff",
     "withoutBuff": "Without the buff",
     "change": "Change",
-    "own": "Your {{stat}} without the buff",
+    "own": "{{stat}} – your value without the buff",
     "reset": "Back to the class values",
     "noData": "No template for this class – its stats cannot be calculated.",
     "noStats": "This level changes no numeric character stats (HP, P. Atk., speeds…) – the effect above describes what it does.",
     "noteBase": "Class values are a character without gear or other buffs, calculated with the L2J formulas from the class template (base STR–MEN, HP/MP/CP per level). With gear, type your own values in the fields above – a percent buff counts from the whole value.",
     "noteOrder": "Percents multiply the value, flat bonuses are added after them (L2J function order); the result is rounded down as in the game client.",
     "noteOnly": "Changes with a weapon or armor in brackets only work with it – the table counts them as if it were equipped.",
-    "other": "The other effects of this level (described above) do not change the stats in the table."
+    "other": "The other effects of this level (described above) do not change the stats in the table.",
+    "block": "Shield block chance",
+    "noteShield": "Block chance with any shield: every shield has a base {{rate}}% block rate, multiplied by the class's DEX bonus (1.009 per point), and the buff multiplies the result (L2J). Against bow attacks the chance is ×1.3 more. “pp” means percentage points."
   },
   "title": {
     "skill": "Skill",
