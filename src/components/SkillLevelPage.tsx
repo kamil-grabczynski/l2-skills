@@ -47,6 +47,8 @@ function Row({ label, title, children }: { label: string; title?: string; childr
 }
 
 const seconds = (s?: number) => (s ? duration(s) : null);
+/** The wiki and the server write some effects differently only in case and hyphens ("Shield-block rate"). */
+const sameText = (s: string) => s.toLowerCase().replace(/[\s-]+/g, " ").trim();
 
 
 /** Page of one skill level: everything the server data says about it. */
@@ -161,7 +163,9 @@ export function SkillLevelPage({ data, id, sk, lv, levels, learn }: Props) {
         <h3>{t("lvl.description")}</h3>
         <p>{skillDescription(sk.d[lv])}</p>
         {effect && <p className="effect">{skillEffect(effect)}</p>}
-        {sk.e?.[lv] && d?.ef && d.ef !== sk.e[lv] && <p className="effect">{skillEffect(d.ef)}</p>}
+        {sk.e?.[lv] && d?.ef && sameText(skillEffect(d.ef)) !== sameText(skillEffect(sk.e[lv])) && (
+          <p className="effect">{skillEffect(d.ef)}</p>
+        )}
       </section>
 
       <section className="panel sk-block">
